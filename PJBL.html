@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stop Hunger - Edukasi Mengakhiri Kelaparan</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B35;
+            --secondary: #FF8E53;
+            --accent: #FFD166;
+            --dark: #1A1A1A;
+            --light: #FFFFFF;
+            --success: #4CAF50;
+            --danger: #E74C3C;
+            --text: #333333;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8E53 50%, #FFD166 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 214, 102, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 142, 83, 0.2) 0%, transparent 50%);
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.3s ease;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--danger));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: var(--light);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--light);
+            transform: translateY(-3px);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #FFA726, #FF9800);
+            color: var(--light);
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 167, 38, 0.4);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .page {
+            display: none;
+            min-height: 80vh;
+            padding: 2rem 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--dark), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from {
+                text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            }
+            to {
+                text-shadow: 3px 3px 12px rgba(255, 107, 53, 0.3);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            color: var(--dark);
+            font-weight: 500;
+            line-height: 1.8;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: floatElement 8s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 60%; left: 80%; animation-delay: 1s; }
+        .floating-element:nth-child(3) { top: 80%; left: 20%; animation-delay: 2s; }
+        .floating-element:nth-child(4) { top: 40%; left: 70%; animation-delay: 3s; }
+        .floating-element:nth-child(5) { top: 70%; left: 50%; animation-delay: 4s; }
+
+        @keyframes floatElement {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(15px) rotate(240deg); }
+        }
+        
+        /* Subjects Section */
+        .subjects-section {
+            padding: 6rem 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            margin: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, var(--primary), var(--danger));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 25%;
+            width: 50%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            border-radius: 3px;
+            animation: widthPulse 2s infinite;
+        }
+
+        @keyframes widthPulse {
+            0%, 100% { width: 50%; }
+            50% { width: 60%; }
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .subject-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .subject-card:hover::before {
+            left: 100%;
+        }
+        
+        .subject-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+            border-color: var(--primary);
+        }
+
+        .subject-card.completed {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(255, 255, 255, 0.95));
+        }
+
+        .subject-card.completed::after {
+            background: linear-gradient(90deg, var(--success), #2ECC71);
+        }
+        
+        .subject-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .subject-card.completed h3 {
+            color: var(--success);
+        }
+        
+        .subject-card p {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1s ease;
+            position: relative;
+        }
+
+        .progress.completed {
+            background: linear-gradient(90deg, var(--success), #2ECC71);
+        }
+
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--text);
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .completion-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        /* Completion Animations */
+        .completion-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .completion-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .completion-card {
+            background: linear-gradient(135deg, var(--success), #2ECC71);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            max-width: 500px;
+            transform: scale(0.7);
+            opacity: 0;
+            transition: all 0.5s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .completion-overlay.active .completion-card {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .completion-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: textGlow 2s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+            to { text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.6); }
+        }
+
+        .completion-card p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .completion-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            animation: confettiFall 5s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Content Detail Section */
+        .content-detail {
+            padding: 4rem 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .content-header {
+            margin-bottom: 3rem;
+            text-align: center;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .content-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--danger));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .content-body {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(255, 107, 53, 0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .content-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .content-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .content-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            border-left: 5px solid var(--primary);
+            padding-left: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-section p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+        
+        /* Quiz Section */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            border: 2px solid rgba(255, 107, 53, 0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-progress {
+            height: 8px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .quiz-question {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateX(10px);
+            border-color: var(--primary);
+        }
+        
+        .quiz-option.selected {
+            background: rgba(255, 107, 53, 0.2);
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-results {
+            text-align: center;
+        }
+
+        .performance-feedback {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-left: 5px solid var(--primary);
+        }
+
+        .performance-excellent {
+            border-left-color: var(--success);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(255, 255, 255, 0.9));
+        }
+
+        .performance-good {
+            border-left-color: #FFA726;
+            background: linear-gradient(135deg, rgba(255, 167, 38, 0.1), rgba(255, 255, 255, 0.9));
+        }
+
+        .performance-needs-improvement {
+            border-left-color: var(--danger);
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(255, 255, 255, 0.9));
+        }
+
+        /* Progress Page */
+        .progress-section {
+            padding: 6rem 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            margin: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .stats-grid-progress {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .progress-stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .progress-stat-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+        
+        .progress-stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .progress-stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+        
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 26, 0.95);
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .credits {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .creator-badge {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--dark);
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .subjects-section,
+            .progress-section {
+                margin: 1rem;
+                padding: 3rem 1rem;
+            }
+
+            .completion-card {
+                margin: 1rem;
+                padding: 2rem;
+            }
+
+            .completion-card h2 {
+                font-size: 2rem;
+            }
+
+            .quiz-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .quiz-navigation .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-3 { margin-bottom: 3rem; }
+        
+        .hidden {
+            display: none !important;
+        }
+
+        /* Particle Animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: floatParticle 15s infinite linear;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Completion Overlay -->
+<div class="completion-overlay" id="completion-overlay">
+<div class="completion-card">
+<div class="completion-icon">
+<i class="fas fa-trophy"></i>
+</div>
+<h2 id="completion-title">Selamat!</h2>
+<p id="completion-message">Anda telah menyelesaikan bagian ini!</p>
+<button class="btn btn-primary" id="close-completion">
+<i class="fas fa-check"></i> Lanjutkan
+            </button>
+</div>
+</div>
+<!-- Particle Background -->
+<div class="particles" id="particles"></div>
+<!-- Header -->
+<header>
+<div class="container nav-container">
+<div class="logo">
+<i class="fas fa-hands-helping"></i>
+                STOP HUNGER
+            </div>
+<div class="nav-links">
+<a class="nav-link active" data-page="home-page" href="#">Beranda</a>
+<a class="nav-link" data-page="subjects-page" href="#">Edukasi</a>
+<a class="nav-link" data-page="quiz-page" href="#">Kuis</a>
+<a class="nav-link" data-page="progress-page" href="#">Progress</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<div class="main-content">
+<!-- Home Page -->
+<section class="page active" id="home-page">
+<div class="hero">
+<div class="floating-elements">
+<div class="floating-element"><i class="fas fa-apple-alt"></i></div>
+<div class="floating-element"><i class="fas fa-bread-slice"></i></div>
+<div class="floating-element"><i class="fas fa-seedling"></i></div>
+<div class="floating-element"><i class="fas fa-utensils"></i></div>
+<div class="floating-element"><i class="fas fa-globe-americas"></i></div>
+</div>
+<div class="container hero-content">
+<h1>STOP HUNGER</h1>
+<p>Ingin memulai hidup yang lebih baik dari sebelumnya? Mari bersama-sama mengakhiri kelaparan di dunia dengan aksi nyata dan edukasi yang tepat.</p>
+<div class="hero-buttons">
+<button class="btn btn-primary" id="start-learning">
+<i class="fas fa-play"></i> Mulai Perjalanan
+                        </button>
+<button class="btn btn-secondary" id="learn-more">
+<i class="fas fa-info-circle"></i> Jelajahi Lebih
+                        </button>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-number">828Jt</div>
+<div class="stat-label">Orang Menderita Kelaparan</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">45%</div>
+<div class="stat-label">Kematian Anak Terkait Gizi</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">1/3</div>
+<div class="stat-label">Makanan Terbuang Percuma</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">135Jt</div>
+<div class="stat-label">Kelaparan Akut Global</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Subjects Page -->
+<section class="page" id="subjects-page">
+<div class="subjects-section">
+<div class="container">
+<h2 class="section-title">Materi Edukasi</h2>
+<p class="text-center">Pilih topik untuk mempelajari lebih lanjut tentang penyebab dan solusi kelaparan global</p>
+<div class="subjects-grid">
+<!-- Subject cards will be dynamically generated -->
+</div>
+</div>
+</div>
+</section>
+<!-- Content Detail Page -->
+<section class="page" id="content-page">
+<div class="container content-detail">
+<!-- Content will be dynamically loaded -->
+</div>
+</section>
+<!-- Quiz Page -->
+<section class="page" id="quiz-page">
+<div class="subjects-section">
+<div class="container">
+<h2 class="section-title">Kuis Pengetahuan</h2>
+<p class="text-center">Uji pemahaman Anda tentang isu kelaparan global dan solusinya</p>
+<div class="quiz-container">
+<!-- Quiz content will be dynamically generated -->
+</div>
+</div>
+</div>
+</section>
+<!-- Progress Page -->
+<section class="page" id="progress-page">
+<div class="progress-section">
+<div class="container">
+<h2 class="section-title">Progress Belajar</h2>
+<div class="stats-grid-progress">
+<div class="progress-stat-card">
+<div class="progress-stat-number" id="completed-topics">0</div>
+<div class="progress-stat-label">Topik Diselesaikan</div>
+</div>
+<div class="progress-stat-card">
+<div class="progress-stat-number" id="completed-quizzes">0</div>
+<div class="progress-stat-label">Kuis Dijawab</div>
+</div>
+<div class="progress-stat-card">
+<div class="progress-stat-number" id="average-score">0%</div>
+<div class="progress-stat-label">Skor Rata-rata</div>
+</div>
+<div class="progress-stat-card">
+<div class="progress-stat-number" id="learning-time">0</div>
+<div class="progress-stat-label">Menit Belajar</div>
+</div>
+</div>
+<div class="content-body">
+<h3 class="text-center mb-3">Detail Progress</h3>
+<div class="progress-list" id="progress-list">
+<!-- Progress items will be dynamically generated -->
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer>
+<div class="container">
+<div class="footer-content">
+<div class="footer-section">
+<h3>Stop Hunger</h3>
+<p>Platform edukasi untuk meningkatkan kesadaran dan memberikan solusi terhadap masalah kelaparan global melalui aksi nyata.</p>
+</div>
+<div class="footer-section">
+<h3>Navigasi Cepat</h3>
+<ul class="footer-links">
+<li><a data-page="home-page" href="#"><i class="fas fa-home"></i> Beranda</a></li>
+<li><a data-page="subjects-page" href="#"><i class="fas fa-book"></i> Edukasi</a></li>
+<li><a data-page="quiz-page" href="#"><i class="fas fa-question-circle"></i> Kuis</a></li>
+<li><a data-page="progress-page" href="#"><i class="fas fa-chart-line"></i> Progress</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h3>Dukung Gerakan</h3>
+<ul class="footer-links">
+<li><a href="https://sociabuzz.com/pjbl_lionel/tribe" target="_blank"><i class="fas fa-hand-holding-heart"></i> Donasi</a></li>
+<li><a href="#"><i class="fas fa-hands-helping"></i> Relawan</a></li>
+<li><a href="#"><i class="fas fa-share-alt"></i> Sebarkan</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Stop Hunger. Semua hak dilindungi.</p>
+<div class="creator-badge">
+                    Dibuat oleh: Arya, Jordan, Lionel, Guiliano
+                </div>
+</div>
+</div>
+</footer>
+<script>
+        // Data untuk website dengan quiz lengkap untuk semua topik
+        const websiteData = {
+            subjects: [
+                {
+                    id: 1,
+                    title: "Penyebab Kelaparan Global",
+                    icon: "fas fa-globe-americas",
+                    description: "Pelajari faktor-faktor yang menyebabkan kelaparan di berbagai belahan dunia.",
+                    progress: 0,
+                    content: {
+                        sections: [
+                            {
+                                title: "Konflik dan Perang",
+                                content: "Konflik bersenjata adalah penyebab utama kelaparan di banyak negara. Perang mengganggu produksi pangan, menghancurkan infrastruktur, dan memaksa orang meninggalkan rumah mereka. Di negara-negara seperti Yaman, Sudan Selatan, dan Suriah, konflik telah menyebabkan krisis pangan yang parah."
+                            },
+                            {
+                                title: "Perubahan Iklim",
+                                content: "Perubahan iklim mempengaruhi ketahanan pangan melalui pola cuaca yang tidak menentu, kekeringan, banjir, dan badai yang merusak tanaman. Petani kecil di negara berkembang paling rentan terhadap dampak ini, dengan hasil panen yang menurun drastis dalam beberapa tahun terakhir."
+                            },
+                            {
+                                title: "Ketidaksetaraan Ekonomi",
+                                content: "Kesenjangan ekonomi yang lebar berarti bahwa meskipun ada cukup makanan di dunia, banyak orang tidak mampu membelinya. Hampir 10% populasi dunia hidup dalam kemiskinan ekstrem, menghabiskan sebagian besar pendapatan mereka untuk makanan saja."
+                            }
+                        ],
+                        stats: [
+                            { number: "60%", label: "Kelaparan terjadi di zona konflik" },
+                            { number: "80Jt", label: "Orang mengungsi karena iklim" },
+                            { number: "3.1B", label: "Tidak mampu diet sehat" }
+                        ]
+                    },
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Apa penyebab utama kelaparan di daerah konflik?",
+                                options: [
+                                    "Gangguan produksi dan distribusi pangan",
+                                    "Kurangnya bantuan internasional", 
+                                    "Perubahan pola makan",
+                                    "Semua jawaban benar"
+                                ],
+                                correct: 0
+                            },
+                            {
+                                question: "Bagaimana perubahan iklim mempengaruhi ketahanan pangan?",
+                                options: [
+                                    "Meningkatkan produksi pangan global",
+                                    "Menurunkan kualitas nutrisi makanan",
+                                    "Mengganggu pola cuaca dan merusak tanaman",
+                                    "Tidak ada pengaruh signifikan"
+                                ],
+                                correct: 2
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: 2,
+                    title: "Solusi Berkelanjutan",
+                    icon: "fas fa-leaf",
+                    description: "Temukan solusi jangka panjang untuk mengatasi kelaparan.",
+                    progress: 0,
+                    content: {
+                        sections: [
+                            {
+                                title: "Pertanian Berkelanjutan",
+                                content: "Pertanian berkelanjutan menggunakan metode yang melestarikan sumber daya alam sambil memenuhi kebutuhan pangan. Ini termasuk rotasi tanaman, pengelolaan air yang efisien, dan mengurangi ketergantungan pada pupuk kimia."
+                            },
+                            {
+                                title: "Teknologi Pangan",
+                                content: "Inovasi seperti pertanian vertikal, makanan yang diperkaya nutrisi, dan sistem irigasi pintar dapat meningkatkan produksi pangan sambil mengurangi dampak lingkungan."
+                            },
+                            {
+                                title: "Distribusi yang Efisien",
+                                content: "Sekitar sepertiga makanan yang diproduksi terbuang sia-sia. Meningkatkan rantai pasokan, penyimpanan yang lebih baik, dan mengurangi limbah makanan dapat memberi makan lebih banyak orang dengan sumber daya yang sama."
+                            }
+                        ],
+                        stats: [
+                            { number: "30%", label: "Pengurangan limbah makanan mungkin" },
+                            { number: "2x", label: "Peningkatan hasil dengan pertanian cerdas" },
+                            { number: "50%", label: "Penghematan air dengan irigasi tetes" }
+                        ]
+                    },
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Apa manfaat utama pertanian berkelanjutan?",
+                                options: [
+                                    "Meningkatkan produksi jangka pendek",
+                                    "Melestarikan sumber daya alam",
+                                    "Mengurangi kebutuhan tenaga kerja",
+                                    "Semua jawaban benar"
+                                ],
+                                correct: 1
+                            },
+                            {
+                                question: "Berapa persen makanan yang terbuang sia-sia?",
+                                options: [
+                                    "10%",
+                                    "25%", 
+                                    "33%",
+                                    "50%"
+                                ],
+                                correct: 2
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: 3,
+                    title: "Dampak Perubahan Iklim",
+                    icon: "fas fa-temperature-high",
+                    description: "Pahami hubungan antara perubahan iklim dan ketahanan pangan.",
+                    progress: 0,
+                    content: {
+                        sections: [
+                            {
+                                title: "Pola Cuaca Ekstrem",
+                                content: "Kekeringan, banjir, dan badai yang semakin sering dan intens mengancam produksi pangan global. Wilayah yang sebelumnya subur sekarang mengalami penurunan hasil panen yang signifikan."
+                            },
+                            {
+                                title: "Kenaikan Permukaan Laut",
+                                content: "Daerah pesisir yang subur terancam oleh intrusi air asin, merusak lahan pertanian dan sumber air tawar yang vital untuk irigasi."
+                            },
+                            {
+                                title: "Perubahan Musim Tanam",
+                                content: "Perubahan pola musim membuat petani kesulitan memprediksi waktu tanam dan panen yang optimal, menyebabkan kegagalan panen dan kerugian ekonomi."
+                            }
+                        ],
+                        stats: [
+                            { number: "20%", label: "Penurunan hasil panen global" },
+                            { number: "50Jt", label: "Hektar lahan terdegradasi" },
+                            { number: "2°C", label: "Kenaikan suhu mengurangi panen 15%" }
+                        ]
+                    },
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Apa dampak utama perubahan iklim pada pertanian?",
+                                options: [
+                                    "Meningkatkan kesuburan tanah",
+                                    "Memperpanjang musim tanam",
+                                    "Mengganggu pola cuaca dan panen",
+                                    "Mengurangi kebutuhan irigasi"
+                                ],
+                                correct: 2
+                            },
+                            {
+                                question: "Bagaimana kenaikan permukaan laut mempengaruhi pertanian?",
+                                options: [
+                                    "Meningkatkan area tanam",
+                                    "Mengurangi intrusi air asin",
+                                    "Merusak lahan pertanian pesisir",
+                                    "Tidak ada pengaruh"
+                                ],
+                                correct: 2
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: 4,
+                    title: "Peran Komunitas Lokal",
+                    icon: "fas fa-users",
+                    description: "Ketahui bagaimana komunitas dapat berperan aktif mengatasi kelaparan.",
+                    progress: 0,
+                    content: {
+                        sections: [
+                            {
+                                title: "Kebun Komunitas",
+                                content: "Kebun komunitas memungkinkan warga menanam makanan mereka sendiri, meningkatkan ketahanan pangan lokal sambil membangun hubungan sosial yang kuat."
+                            },
+                            {
+                                title: "Bank Makanan",
+                                content: "Bank makanan mengumpulkan kelebihan makanan dari restoran, supermarket, dan produsen, kemudian mendistribusikannya kepada yang membutuhkan."
+                            },
+                            {
+                                title: "Edukasi Nutrisi",
+                                content: "Program edukasi membantu komunitas memahami pentingnya gizi seimbang dan cara memanfaatkan sumber makanan lokal yang tersedia."
+                            }
+                        ],
+                        stats: [
+                            { number: "65%", label: "Makanan diselamatkan bank makanan" },
+                            { number: "10Jt", label: "Orang terbantu kebun komunitas" },
+                            { number: "40%", label: "Peningkatan konsumsi sayur" }
+                        ]
+                    },
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Apa manfaat utama kebun komunitas?",
+                                options: [
+                                    "Hanya menyediakan makanan",
+                                    "Membangun ketahanan pangan dan hubungan sosial",
+                                    "Menggantikan pertanian komersial",
+                                    "Hanya untuk tujuan rekreasi"
+                                ],
+                                correct: 1
+                            },
+                            {
+                                question: "Apa fungsi utama bank makanan?",
+                                options: [
+                                    "Menjual makanan mahal",
+                                    "Mengumpulkan dan mendistribusikan kelebihan makanan",
+                                    "Memproduksi makanan organik",
+                                    "Mengimpor makanan dari luar negeri"
+                                ],
+                                correct: 1
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: 5,
+                    title: "Kebijakan Pangan Global",
+                    icon: "fas fa-handshake",
+                    description: "Pelajari tentang kebijakan internasional yang mempengaruhi akses pangan.",
+                    progress: 0,
+                    content: {
+                        sections: [
+                            {
+                                title: "Bantuan Pangan Internasional",
+                                content: "Program bantuan pangan menyediakan makanan darurat selama krisis, tetapi solusi jangka panjang membutuhkan pendekatan yang lebih berkelanjutan."
+                            },
+                            {
+                                title: "Subsidi Pertanian",
+                                content: "Subsidi dapat mendukung petani kecil, tetapi jika tidak dirancang dengan baik, dapat mendistorsi pasar dan merugikan petani di negara berkembang."
+                            },
+                            {
+                                title: "Perdagangan Adil",
+                                content: "Praktik perdagangan yang adil memastikan petani menerima harga yang wajar untuk produk mereka, mendukung mata pencaharian yang berkelanjutan."
+                            }
+                        ],
+                        stats: [
+                            { number: "150", label: "Negara menerima bantuan pangan" },
+                            { number: "$700B", label: "Subsidi pertanian global/tahun" },
+                            { number: "30%", label: "Kenaikan pendapatan petani fair trade" }
+                        ]
+                    },
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Apa tujuan utama bantuan pangan internasional?",
+                                options: [
+                                    "Menggantikan pertanian lokal",
+                                    "Menyediakan makanan darurat selama krisis",
+                                    "Meningkatkan ekspor pangan",
+                                    "Mengurangi populasi"
+                                ],
+                                correct: 1
+                            },
+                            {
+                                question: "Apa manfaat perdagangan adil untuk petani?",
+                                options: [
+                                    "Menerima harga yang lebih wajar",
+                                    "Mengurangi waktu kerja",
+                                    "Menghilangkan kebutuhan irigasi",
+                                    "Semua jawaban benar"
+                                ],
+                                correct: 0
+                            }
+                        ]
+                    }
+                },
+                {
+                    id: 6,
+                    title: "Aksi yang Dapat Dilakukan",
+                    icon: "fas fa-hands-helping",
+                    description: "Temukan langkah praktis untuk berkontribusi mengakhiri kelaparan.",
+                    progress: 0,
+                    content: {
+                        sections: [
+                            {
+                                title: "Kurangi Limbah Makanan",
+                                content: "Rencanakan makanan, simpan dengan benar, dan gunakan sisa makanan. Limbah makanan rumah tangga menyumbang sebagian besar makanan yang terbuang."
+                            },
+                            {
+                                title: "Dukung Petani Lokal",
+                                content: "Membeli dari petani lokal mendukung ekonomi komunitas dan mengurangi jejak karbon dari transportasi makanan jarak jauh."
+                            },
+                            {
+                                title: "Edukasi dan Sukarela",
+                                content: "Berbagi pengetahuan tentang kelaparan dan menjadi relawan di organisasi yang berfokus pada ketahanan pangan dapat membuat perbedaan nyata."
+                            }
+                        ],
+                        stats: [
+                            { number: "1.3B", label: "Ton makanan terbuang/tahun" },
+                            { number: "25%", label: "Pengurangan emisi dengan beli lokal" },
+                            { number: "5Jt", label: "Relawan aktif melawan kelaparan" }
+                        ]
+                    },
+                    quiz: {
+                        questions: [
+                            {
+                                question: "Apa cara terbaik mengurangi limbah makanan di rumah?",
+                                options: [
+                                    "Membuang semua sisa makanan",
+                                    "Merencanakan makanan dan menyimpan dengan benar",
+                                    "Hanya membeli makanan kemasan",
+                                    "Tidak ada yang bisa dilakukan"
+                                ],
+                                correct: 1
+                            },
+                            {
+                                question: "Mengapa penting membeli dari petani lokal?",
+                                options: [
+                                    "Mendukung ekonomi komunitas",
+                                    "Mengurangi jejak karbon",
+                                    "Mendapatkan makanan lebih segar",
+                                    "Semua jawaban benar"
+                                ],
+                                correct: 3
+                            }
+                        ]
+                    }
+                }
+            ],
+            userProgress: {
+                completedTopics: 0,
+                completedQuizzes: 0,
+                totalScore: 0,
+                learningTime: 0,
+                topicProgress: {}
+            }
+        };
+
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            createParticles();
+        });
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 20 + 10;
+                const animationDelay = Math.random() * 5;
+                const opacity = Math.random() * 0.5 + 0.1;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}vw`;
+                particle.style.animationDuration = `${animationDuration}s`;
+                particle.style.animationDelay = `${animationDelay}s`;
+                particle.style.opacity = opacity;
+                particle.style.background = `rgba(255, 255, 255, ${opacity})`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function initializeApp() {
+            // Setup navigation
+            setupNavigation();
+            
+            // Render subjects
+            renderSubjects();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Load user progress
+            loadUserProgress();
+
+            // Setup completion overlay
+            document.getElementById('close-completion').addEventListener('click', function() {
+                document.getElementById('completion-overlay').classList.remove('active');
+            });
+        }
+
+        function setupNavigation() {
+            // Navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Footer links
+            document.querySelectorAll('.footer-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (pageId) e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId) {
+                        showPage(pageId);
+                        
+                        // Update active nav link
+                        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                        document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+                    }
+                });
+            });
+        }
+
+        function setupEventListeners() {
+            // Start learning button
+            document.getElementById('start-learning').addEventListener('click', function() {
+                showPage('subjects-page');
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelector('.nav-link[data-page="subjects-page"]').classList.add('active');
+            });
+
+            // Learn more button
+            document.getElementById('learn-more').addEventListener('click', function() {
+                alert('Stop Hunger adalah platform edukasi yang bertujuan meningkatkan kesadaran tentang masalah kelaparan global dan memberikan solusi praktis yang dapat dilakukan oleh setiap individu. Mari bersama-sama wujudkan dunia tanpa kelaparan!');
+            });
+        }
+
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Load specific page content if needed
+            if (pageId === 'progress-page') {
+                updateProgressPage();
+            } else if (pageId === 'quiz-page') {
+                showGeneralQuiz();
+            } else if (pageId === 'subjects-page') {
+                renderSubjects();
+            }
+        }
+
+        function renderSubjects() {
+            const container = document.querySelector('.subjects-grid');
+            container.innerHTML = '';
+            
+            websiteData.subjects.forEach(subject => {
+                const progress = websiteData.userProgress.topicProgress[subject.id] || 0;
+                const isCompleted = progress >= 100;
+                
+                const subjectCard = document.createElement('div');
+                subjectCard.className = `subject-card ${isCompleted ? 'completed' : ''}`;
+                subjectCard.innerHTML = `
+                    ${isCompleted ? '<div class="completion-badge"><i class="fas fa-check"></i> Selesai</div>' : ''}
+                    <h3><i class="${subject.icon}"></i> ${subject.title}</h3>
+                    <p>${subject.description}</p>
+                    <div class="progress-bar">
+                        <div class="progress ${isCompleted ? 'completed' : ''}" style="width: ${progress}%"></div>
+                    </div>
+                    <div class="progress-text">${progress}% selesai</div>
+                `;
+                
+                subjectCard.addEventListener('click', () => {
+                    showSubjectContent(subject);
+                });
+                
+                container.appendChild(subjectCard);
+            });
+
+            // Check if all topics are completed
+            checkAllTopicsCompleted();
+        }
+
+        function checkAllTopicsCompleted() {
+            const allTopics = websiteData.subjects.length;
+            const completedTopics = Object.values(websiteData.userProgress.topicProgress).filter(p => p >= 100).length;
+            
+            if (completedTopics === allTopics && allTopics > 0) {
+                // Show all topics completed celebration
+                setTimeout(() => {
+                    showCompletionMessage(
+                        "Selamat! 🎉",
+                        "Kamu telah menyelesaikan semua topik edukasi! Kamu sekarang menjadi ahli dalam memahami dan mengatasi masalah kelaparan global.",
+                        true
+                    );
+                }, 1000);
+            }
+        }
+
+        function showCompletionMessage(title, message, isAllTopics = false) {
+            const overlay = document.getElementById('completion-overlay');
+            const completionTitle = document.getElementById('completion-title');
+            const completionMessage = document.getElementById('completion-message');
+            
+            completionTitle.textContent = title;
+            completionMessage.textContent = message;
+            
+            // Create confetti for all topics completion
+            if (isAllTopics) {
+                createConfetti();
+            }
+            
+            overlay.classList.add('active');
+        }
+
+        function createConfetti() {
+            const colors = ['#FF6B35', '#FF8E53', '#FFD166', '#4CAF50', '#E74C3C'];
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 10 + 5;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 3 + 2;
+                const animationDelay = Math.random() * 2;
+                
+                confetti.style.background = color;
+                confetti.style.width = `${size}px`;
+                confetti.style.height = `${size}px`;
+                confetti.style.left = `${left}vw`;
+                confetti.style.animationDuration = `${animationDuration}s`;
+                confetti.style.animationDelay = `${animationDelay}s`;
+                
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        function showGeneralQuiz() {
+            const quizPage = document.getElementById('quiz-page');
+            const quizContainer = quizPage.querySelector('.quiz-container');
+            
+            // Collect all questions from all subjects
+            const allQuestions = [];
+            websiteData.subjects.forEach(subject => {
+                if (subject.quiz && subject.quiz.questions) {
+                    subject.quiz.questions.forEach(q => {
+                        allQuestions.push({
+                            ...q,
+                            subject: subject.title
+                        });
+                    });
+                }
+            });
+            
+            // Shuffle questions and take 5
+            const quizQuestions = allQuestions.sort(() => 0.5 - Math.random()).slice(0, 5);
+            
+            let currentQuestion = 0;
+            let userAnswers = [];
+            let score = 0;
+            
+            function renderQuestion() {
+                if (currentQuestion >= quizQuestions.length) {
+                    showQuizResults();
+                    return;
+                }
+                
+                const question = quizQuestions[currentQuestion];
+                const progress = ((currentQuestion) / quizQuestions.length) * 100;
+                
+                let optionsHTML = '';
+                question.options.forEach((option, index) => {
+                    const isSelected = userAnswers[currentQuestion] === index;
+                    optionsHTML += `
+                        <div class="quiz-option ${isSelected ? 'selected' : ''}" data-index="${index}">
+                            ${option}
+                        </div>
+                    `;
+                });
+                
+                quizContainer.innerHTML = `
+                    <div class="quiz-header">
+                        <h3>Kuis Pengetahuan Umum</h3>
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-bar" style="width: ${progress}%"></div>
+                        </div>
+                        <p>Pertanyaan ${currentQuestion + 1} dari ${quizQuestions.length} • Topik: ${question.subject}</p>
+                    </div>
+                    
+                    <div class="quiz-question">${question.question}</div>
+                    
+                    <div class="quiz-options">
+                        ${optionsHTML}
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button class="btn btn-secondary" id="prev-question" ${currentQuestion === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-arrow-left"></i> Sebelumnya
+                        </button>
+                        <button class="btn btn-primary" id="next-question">
+                            ${currentQuestion === quizQuestions.length - 1 ? 'Selesai' : 'Berikutnya'} <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+                
+                // Add event listeners for options
+                quizContainer.querySelectorAll('.quiz-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const selectedIndex = parseInt(this.getAttribute('data-index'));
+                        userAnswers[currentQuestion] = selectedIndex;
+                        
+                        // Update UI
+                        quizContainer.querySelectorAll('.quiz-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        this.classList.add('selected');
+                    });
+                });
+                
+                // Navigation events
+                document.getElementById('prev-question').addEventListener('click', () => {
+                    if (currentQuestion > 0) {
+                        currentQuestion--;
+                        renderQuestion();
+                    }
+                });
+                
+                document.getElementById('next-question').addEventListener('click', () => {
+                    // Check if answer is selected
+                    if (userAnswers[currentQuestion] === undefined) {
+                        alert('Silakan pilih jawaban terlebih dahulu!');
+                        return;
+                    }
+                    
+                    // Check if answer is correct
+                    if (userAnswers[currentQuestion] === question.correct) {
+                        score++;
+                    }
+                    
+                    if (currentQuestion < quizQuestions.length - 1) {
+                        currentQuestion++;
+                        renderQuestion();
+                    } else {
+                        showQuizResults();
+                    }
+                });
+            }
+            
+            function showQuizResults() {
+                const percentage = Math.round((score / quizQuestions.length) * 100);
+                const perfectScore = score === quizQuestions.length;
+                const needsRetry = score < quizQuestions.length * 0.7; // Kurang dari 70%
+                
+                // Update user progress
+                websiteData.userProgress.completedQuizzes++;
+                websiteData.userProgress.totalScore += percentage;
+                websiteData.userProgress.learningTime += 10; // Add 10 minutes for quiz
+                
+                // Save progress
+                localStorage.setItem('stopHungerProgress', JSON.stringify(websiteData.userProgress));
+                
+                // Determine performance feedback
+                let performanceClass = '';
+                let performanceMessage = '';
+                
+                if (perfectScore) {
+                    performanceClass = 'performance-excellent';
+                    performanceMessage = 'Luar biasa! Kamu menguasai semua materi dengan sempurna! 🎉';
+                } else if (percentage >= 70) {
+                    performanceClass = 'performance-good';
+                    performanceMessage = 'Bagus! Pemahamanmu sudah cukup baik, tapi masih ada ruang untuk improvement.';
+                } else {
+                    performanceClass = 'performance-needs-improvement';
+                    performanceMessage = 'Jangan menyerah! Coba pelajari lagi materinya dan ulangi kuis untuk hasil yang lebih baik.';
+                }
+                
+                quizContainer.innerHTML = `
+                    <div class="quiz-header">
+                        <h3>Hasil Kuis Pengetahuan</h3>
+                    </div>
+                    
+                    <div class="quiz-results">
+                        <div class="stat-number">${percentage}%</div>
+                        <p class="stat-label">Skor Akhir Anda</p>
+                        <p>Anda menjawab <strong>${score} dari ${quizQuestions.length}</strong> pertanyaan dengan benar</p>
+                        
+                        <div class="performance-feedback ${performanceClass}">
+                            <p><strong>${performanceMessage}</strong></p>
+                        </div>
+                        
+                        <div class="stats-grid mt-3">
+                            <div class="stat-card">
+                                <div class="stat-number">${score}</div>
+                                <div class="stat-label">Jawaban Benar</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">${quizQuestions.length - score}</div>
+                                <div class="stat-label">Jawaban Salah</div>
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-navigation mt-3">
+                            ${needsRetry ? `
+                            <button class="btn btn-warning" id="retry-quiz">
+                                <i class="fas fa-redo"></i> Coba Lagi
+                            </button>
+                            ` : ''}
+                            <button class="btn btn-secondary" id="back-to-home">
+                                <i class="fas fa-home"></i> Kembali ke Beranda
+                            </button>
+                            <button class="btn btn-primary" id="back-to-subjects-from-quiz">
+                                Lanjut Belajar <i class="fas fa-book"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                if (needsRetry) {
+                    document.getElementById('retry-quiz').addEventListener('click', () => {
+                        showGeneralQuiz();
+                    });
+                }
+                
+                document.getElementById('back-to-home').addEventListener('click', () => {
+                    showPage('home-page');
+                });
+                
+                document.getElementById('back-to-subjects-from-quiz').addEventListener('click', () => {
+                    showPage('subjects-page');
+                });
+            }
+            
+            renderQuestion();
+        }
+
+        function showSubjectContent(subject) {
+            const contentPage = document.getElementById('content-page');
+            const contentContainer = contentPage.querySelector('.content-detail');
+            
+            // Build content HTML
+            let contentHTML = `
+                <div class="content-header">
+                    <h2><i class="${subject.icon}"></i> ${subject.title}</h2>
+                    <p>${subject.description}</p>
+                </div>
+                
+                <div class="content-body">
+            `;
+            
+            // Add sections
+            subject.content.sections.forEach(section => {
+                contentHTML += `
+                    <div class="content-section">
+                        <h3><i class="fas fa-chevron-right"></i> ${section.title}</h3>
+                        <p>${section.content}</p>
+                    </div>
+                `;
+            });
+            
+            // Add stats
+            if (subject.content.stats) {
+                contentHTML += `<div class="stats-grid">`;
+                subject.content.stats.forEach(stat => {
+                    contentHTML += `
+                        <div class="stat-card">
+                            <div class="stat-number">${stat.number}</div>
+                            <div class="stat-label">${stat.label}</div>
+                        </div>
+                    `;
+                });
+                contentHTML += `</div>`;
+            }
+            
+            // Add navigation buttons
+            contentHTML += `
+                    <div class="quiz-navigation mt-3">
+                        <button class="btn btn-secondary" id="back-to-subjects">
+                            <i class="fas fa-arrow-left"></i> Kembali ke Topik
+                        </button>
+                        ${subject.quiz ? `
+                        <button class="btn btn-primary" id="start-quiz">
+                            Kerjakan Kuis <i class="fas fa-arrow-right"></i>
+                        </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            contentContainer.innerHTML = contentHTML;
+            
+            // Add event listeners
+            document.getElementById('back-to-subjects').addEventListener('click', () => {
+                showPage('subjects-page');
+            });
+            
+            if (subject.quiz) {
+                document.getElementById('start-quiz').addEventListener('click', () => {
+                    startSubjectQuiz(subject);
+                });
+            }
+            
+            // Show content page
+            showPage('content-page');
+            
+            // Update progress
+            updateTopicProgress(subject.id, 50); // 50% for viewing content
+            websiteData.userProgress.learningTime += 5; // Add 5 minutes for reading
+            localStorage.setItem('stopHungerProgress', JSON.stringify(websiteData.userProgress));
+        }
+
+        function startSubjectQuiz(subject) {
+            const quizPage = document.getElementById('quiz-page');
+            const quizContainer = quizPage.querySelector('.quiz-container');
+            const quiz = subject.quiz;
+            
+            let currentQuestion = 0;
+            let userAnswers = [];
+            let score = 0;
+            
+            function renderQuestion() {
+                const question = quiz.questions[currentQuestion];
+                const progress = ((currentQuestion) / quiz.questions.length) * 100;
+                
+                let optionsHTML = '';
+                question.options.forEach((option, index) => {
+                    const isSelected = userAnswers[currentQuestion] === index;
+                    optionsHTML += `
+                        <div class="quiz-option ${isSelected ? 'selected' : ''}" data-index="${index}">
+                            ${option}
+                        </div>
+                    `;
+                });
+                
+                quizContainer.innerHTML = `
+                    <div class="quiz-header">
+                        <h3>Kuis: ${subject.title}</h3>
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-bar" style="width: ${progress}%"></div>
+                        </div>
+                        <p>Pertanyaan ${currentQuestion + 1} dari ${quiz.questions.length}</p>
+                    </div>
+                    
+                    <div class="quiz-question">${question.question}</div>
+                    
+                    <div class="quiz-options">
+                        ${optionsHTML}
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button class="btn btn-secondary" id="prev-question" ${currentQuestion === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-arrow-left"></i> Sebelumnya
+                        </button>
+                        <button class="btn btn-primary" id="next-question">
+                            ${currentQuestion === quiz.questions.length - 1 ? 'Selesai' : 'Berikutnya'} <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+                
+                // Add event listeners for options
+                quizContainer.querySelectorAll('.quiz-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const selectedIndex = parseInt(this.getAttribute('data-index'));
+                        userAnswers[currentQuestion] = selectedIndex;
+                        
+                        // Update UI
+                        quizContainer.querySelectorAll('.quiz-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        this.classList.add('selected');
+                    });
+                });
+                
+                // Navigation events
+                document.getElementById('prev-question').addEventListener('click', () => {
+                    if (currentQuestion > 0) {
+                        currentQuestion--;
+                        renderQuestion();
+                    }
+                });
+                
+                document.getElementById('next-question').addEventListener('click', () => {
+                    // Check if answer is selected
+                    if (userAnswers[currentQuestion] === undefined) {
+                        alert('Silakan pilih jawaban terlebih dahulu!');
+                        return;
+                    }
+                    
+                    // Check if answer is correct
+                    if (userAnswers[currentQuestion] === question.correct) {
+                        score++;
+                    }
+                    
+                    if (currentQuestion < quiz.questions.length - 1) {
+                        currentQuestion++;
+                        renderQuestion();
+                    } else {
+                        finishSubjectQuiz(subject, score, quiz.questions.length);
+                    }
+                });
+            }
+            
+            renderQuestion();
+            showPage('quiz-page');
+        }
+
+        function finishSubjectQuiz(subject, score, totalQuestions) {
+            const percentage = Math.round((score / totalQuestions) * 100);
+            const wasCompleted = websiteData.userProgress.topicProgress[subject.id] >= 100;
+            const perfectScore = score === totalQuestions;
+            const needsRetry = score < totalQuestions * 0.7; // Kurang dari 70%
+            
+            // Update user progress
+            websiteData.userProgress.completedQuizzes++;
+            websiteData.userProgress.totalScore += percentage;
+            websiteData.userProgress.learningTime += 5; // Add 5 minutes for quiz
+            updateTopicProgress(subject.id, 100); // 100% for completing quiz
+            
+            // Save progress
+            localStorage.setItem('stopHungerProgress', JSON.stringify(websiteData.userProgress));
+            
+            // Show completion message if this topic was just completed
+            if (!wasCompleted && websiteData.userProgress.topicProgress[subject.id] >= 100) {
+                showCompletionMessage(
+                    "Selamat! 🎉",
+                    `Kamu telah menyelesaikan topik "${subject.title}" dengan sempurna! Skor kuis: ${percentage}%`
+                );
+            }
+            
+            // Determine performance feedback
+            let performanceClass = '';
+            let performanceMessage = '';
+            
+            if (perfectScore) {
+                performanceClass = 'performance-excellent';
+                performanceMessage = 'Luar biasa! Kamu menguasai topik ini dengan sempurna! 🎉';
+            } else if (percentage >= 70) {
+                performanceClass = 'performance-good';
+                performanceMessage = 'Bagus! Pemahamanmu sudah cukup baik tentang topik ini.';
+            } else {
+                performanceClass = 'performance-needs-improvement';
+                performanceMessage = 'Jangan menyerah! Coba pelajari lagi materinya dan ulangi kuis untuk hasil yang lebih baik.';
+            }
+            
+            // Show results
+            const quizPage = document.getElementById('quiz-page');
+            const quizContainer = quizPage.querySelector('.quiz-container');
+            
+            quizContainer.innerHTML = `
+                <div class="quiz-header">
+                    <h3>Hasil Kuis: ${subject.title}</h3>
+                </div>
+                
+                <div class="quiz-results">
+                    <div class="stat-number">${percentage}%</div>
+                    <p class="stat-label">Skor Anda</p>
+                    <p>Anda menjawab <strong>${score} dari ${totalQuestions}</strong> pertanyaan dengan benar</p>
+                    
+                    <div class="performance-feedback ${performanceClass}">
+                        <p><strong>${performanceMessage}</strong></p>
+                    </div>
+                    
+                    <div class="stats-grid mt-3">
+                        <div class="stat-card">
+                            <div class="stat-number">${score}</div>
+                            <div class="stat-label">Jawaban Benar</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">${totalQuestions - score}</div>
+                            <div class="stat-label">Jawaban Salah</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-navigation mt-3">
+                        ${needsRetry ? `
+                        <button class="btn btn-warning" id="retry-quiz">
+                            <i class="fas fa-redo"></i> Coba Lagi
+                        </button>
+                        ` : ''}
+                        <button class="btn btn-secondary" id="back-to-content">
+                            <i class="fas fa-arrow-left"></i> Kembali ke Materi
+                        </button>
+                        <button class="btn btn-primary" id="back-to-subjects-from-quiz">
+                            Topik Lain <i class="fas fa-book"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            if (needsRetry) {
+                document.getElementById('retry-quiz').addEventListener('click', () => {
+                    startSubjectQuiz(subject);
+                });
+            }
+            
+            document.getElementById('back-to-content').addEventListener('click', () => {
+                showSubjectContent(subject);
+            });
+            
+            document.getElementById('back-to-subjects-from-quiz').addEventListener('click', () => {
+                showPage('subjects-page');
+            });
+        }
+
+        function updateTopicProgress(topicId, progress) {
+            if (!websiteData.userProgress.topicProgress[topicId] || websiteData.userProgress.topicProgress[topicId] < progress) {
+                websiteData.userProgress.topicProgress[topicId] = progress;
+                
+                // Count completed topics (progress >= 80%)
+                websiteData.userProgress.completedTopics = Object.values(websiteData.userProgress.topicProgress)
+                    .filter(p => p >= 80).length;
+                
+                // Save to localStorage
+                localStorage.setItem('stopHungerProgress', JSON.stringify(websiteData.userProgress));
+                
+                // Update UI if on subjects page
+                if (document.getElementById('subjects-page').classList.contains('active')) {
+                    renderSubjects();
+                }
+            }
+        }
+
+        function loadUserProgress() {
+            const savedProgress = localStorage.getItem('stopHungerProgress');
+            if (savedProgress) {
+                websiteData.userProgress = JSON.parse(savedProgress);
+            }
+        }
+
+        function updateProgressPage() {
+            // Update stats
+            document.getElementById('completed-topics').textContent = websiteData.userProgress.completedTopics;
+            document.getElementById('completed-quizzes').textContent = websiteData.userProgress.completedQuizzes;
+            
+            const avgScore = websiteData.userProgress.completedQuizzes > 0 
+                ? Math.round(websiteData.userProgress.totalScore / websiteData.userProgress.completedQuizzes)
+                : 0;
+            document.getElementById('average-score').textContent = `${avgScore}%`;
+            
+            document.getElementById('learning-time').textContent = websiteData.userProgress.learningTime;
+            
+            // Update progress list
+            const progressList = document.getElementById('progress-list');
+            progressList.innerHTML = '';
+            
+            websiteData.subjects.forEach(subject => {
+                const progress = websiteData.userProgress.topicProgress[subject.id] || 0;
+                const isCompleted = progress >= 100;
+                
+                const progressItem = document.createElement('div');
+                progressItem.className = `subject-card ${isCompleted ? 'completed' : ''}`;
+                progressItem.innerHTML = `
+                    ${isCompleted ? '<div class="completion-badge"><i class="fas fa-check"></i> Selesai</div>' : ''}
+                    <h3><i class="${subject.icon}"></i> ${subject.title}</h3>
+                    <div class="progress-bar">
+                        <div class="progress ${isCompleted ? 'completed' : ''}" style="width: ${progress}%"></div>
+                    </div>
+                    <div class="progress-text">${progress}% selesai</div>
+                `;
+                
+                progressItem.addEventListener('click', () => {
+                    showSubjectContent(subject);
+                });
+                
+                progressList.appendChild(progressItem);
+            });
+        }
+    </script>
+</body>
+</html>
